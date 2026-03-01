@@ -290,6 +290,76 @@
                 margin-top: 10px;
             }
         }
+
+        /* =====================
+   MENU FIXED MOBILE
+   ===================== */
+@media (max-width: 768px) {
+
+    body {
+        padding-top: 65px; /* espacio para menú fixed */
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 2000;
+        padding: 10px 15px;
+        border-radius: 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+
+    .sidebar h3 {
+        display: none;
+    }
+
+    /* BOTÓN HAMBURGUESA */
+    .menu-toggle {
+        width: 100%;
+        background: #c41e3a;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 1.1em;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* MENÚ OCULTO */
+    .sidebar ul {
+        display: none;
+        flex-direction: column;
+        margin-top: 10px;
+        gap: 5px;
+    }
+
+    /* MENÚ ABIERTO */
+    .sidebar.active ul {
+        display: flex;
+    }
+
+    .sidebar a {
+        background: #f2f2f2;
+        padding: 12px;
+        font-size: 1em;
+        text-align: center;
+    }
+
+    .sidebar a:hover {
+        transform: none;
+    }
+
+    /* CONTENIDO */
+    .main-container {
+        margin-top: 0;
+    }
+}
+
+
     </style>
 </head>
 <body>
@@ -309,6 +379,8 @@
                 <li><a href="#postres">Postres</a></li>
                 <li><a href="#bebidas">Bebidas</a></li>
             </ul>
+            <button class="menu-toggle" onclick="toggleMenu()">☰ Menú</button>
+
         </aside>
 
         <main class="content">
@@ -554,6 +626,19 @@
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
+
+        function toggleMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    sidebar.classList.toggle('active');
+}
+
+/* Cerrar menú al tocar una opción */
+document.querySelectorAll('.sidebar a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.sidebar').classList.remove('active');
+    });
+});
+
     </script>
 </body>
 </html>
